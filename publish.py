@@ -5,9 +5,12 @@ Before running:
   2. Create a WRITE token at https://huggingface.co/settings/tokens
   3. Run:  python publish.py     (it asks for the token the first time)
 
-This uploads:
-  models/transformer/  ->  https://huggingface.co/fateemah26/reviewradar-sentiment   (model + model card)
-  app + src + examples ->  https://huggingface.co/spaces/fateemah26/ReviewRadar       (live demo)
+This uploads models/transformer/ (model + model card) to
+https://huggingface.co/fateemah26/reviewradar-sentiment
+
+The live demo runs on Streamlit Community Cloud (streamlit_app.py), which downloads
+the model from the Hub. (Hosting Gradio apps on free Hugging Face Spaces now needs
+a PRO subscription; the Gradio app in app.py still runs locally.)
 """
 from pathlib import Path
 
@@ -15,7 +18,6 @@ from huggingface_hub import HfApi, get_token, login
 
 USER = "fateemah26"
 MODEL_REPO = f"{USER}/reviewradar-sentiment"
-SPACE_REPO = f"{USER}/ReviewRadar"
 ROOT = Path(__file__).resolve().parent
 
 
@@ -32,13 +34,6 @@ def main():
                       commit_message="Upload fine-tuned ReviewRadar sentiment model")
     print(f"Model: https://huggingface.co/{MODEL_REPO}")
 
-    # 2) Gradio Space (the app downloads the model from the Hub)
-    api.create_repo(SPACE_REPO, repo_type="space", space_sdk="gradio", exist_ok=True)
-    api.upload_folder(repo_id=SPACE_REPO, repo_type="space", folder_path=ROOT,
-                      allow_patterns=["app.py", "requirements.txt", "README.md",
-                                      "src/*.py", "examples/*.csv"],
-                      commit_message="Deploy ReviewRadar demo")
-    print(f"Space: https://huggingface.co/spaces/{SPACE_REPO}  (first build takes a few minutes)")
 
 
 if __name__ == "__main__":

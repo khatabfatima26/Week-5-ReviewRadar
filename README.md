@@ -1,23 +1,10 @@
----
-title: ReviewRadar
-emoji: 📡
-colorFrom: indigo
-colorTo: green
-sdk: gradio
-sdk_version: 6.32.0
-python_version: "3.12"
-app_file: app.py
-pinned: false
-short_description: English & Roman Urdu review sentiment analyzer
----
-
 # 📡 ReviewRadar: Roman Urdu & English Sentiment Analyzer
 
 **Week 5 Project: NLP with Transformers (Machine Learning Internship)**
 
 | | |
 |---|---|
-| 🚀 **Live demo** | https://huggingface.co/spaces/fateemah26/ReviewRadar |
+| 🚀 **Live demo** | https://reviewradar-sentiment.streamlit.app |
 | 🤗 **Model on the Hub** | https://huggingface.co/fateemah26/reviewradar-sentiment |
 | 💻 **Code** | https://github.com/khatabfatima26/Week-5-ReviewRadar |
 
@@ -48,6 +35,8 @@ both languages. Its biggest gain is on reviews with negation (*nahi / not*): see
 ![Confusion matrices](results/confusion_matrices.png)
 
 ## Screenshots
+Screenshots of the live Streamlit app.
+
 **Single review:** sentiment with confidence. Mixed reviews are also split into aspects (bonus feature):
 
 ![Single review](results/screenshots/app_single.png)
@@ -91,8 +80,9 @@ EDA (class balance, review length, spelling variants, keywords): [`notebooks/01_
 ## Project structure
 ```
 Week-5-ReviewRadar/
-├── app.py                        # Gradio app (single review + bulk CSV), also runs the HF Space
-├── publish.py                    # uploads the model + Space to the Hugging Face Hub
+├── streamlit_app.py              # live demo (Streamlit Community Cloud): single review + bulk CSV
+├── app.py                        # same app built with Gradio (runs locally)
+├── publish.py                    # uploads the model + model card to the Hugging Face Hub
 ├── requirements.txt              # app dependencies (pinned)
 ├── requirements-train.txt        # + training / notebook dependencies
 ├── src/
@@ -124,9 +114,10 @@ python -m venv venv
 venv\Scripts\activate             # Windows  (macOS/Linux: source venv/bin/activate)
 pip install -r requirements.txt
 
-python app.py                     # opens the demo at http://127.0.0.1:7860
+streamlit run streamlit_app.py    # Streamlit version (the deployed demo)
+python app.py                     # Gradio version, opens http://127.0.0.1:7860
 ```
-The app downloads the fine-tuned model from the Hugging Face Hub the first time it runs.
+Both apps download the fine-tuned model from the Hugging Face Hub the first time they run.
 
 **Reproduce the training:**
 ```bash
@@ -138,7 +129,7 @@ python src/train_transformer.py --base_model distilbert/distilbert-base-multilin
        --output_name distilbert --lr 5e-5 --no_freeze_embeddings      # comparison model
 python src/evaluate.py            # results/comparison.md + confusion matrices
 python src/make_model_card.py     # model card for the Hub
-python publish.py                 # upload model + Space (needs a Hugging Face write token)
+python publish.py                 # upload model + model card (needs a Hugging Face write token)
 ```
 
 ## Limitations
@@ -147,6 +138,9 @@ python publish.py                 # upload model + Space (needs a Hugging Face w
 - **Sarcasm** is not detected, and mixed reviews get one overall label (the aspect view helps).
 - Urdu script and other languages were not in the training data.
 - 3-star English reviews are often mixed, so mapping them to "neutral" is noisy.
-- The free Hugging Face CPU Space can take about a minute to wake up after it has been idle.
+- The free Streamlit Cloud app goes to sleep after a period without visitors; waking it and loading the model takes about a minute.
+
+## Deployment
+The model and model card are on the **Hugging Face Hub**. The demo runs on **Streamlit Community Cloud**, because hosting Gradio apps on free Hugging Face Spaces now requires a PRO subscription. The Gradio version (`app.py`) is kept and runs locally.
 
 More detail, including bias risks, is in the [model card](https://huggingface.co/fateemah26/reviewradar-sentiment).

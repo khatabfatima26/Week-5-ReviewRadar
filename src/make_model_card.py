@@ -35,6 +35,9 @@ model-index:
   - task:
       type: text-classification
       name: Sentiment analysis
+    dataset:
+      name: UCI Roman Urdu + Amazon reviews (English), held-out test split
+      type: custom
     metrics:
     - type: f1
       name: Macro F1 (test)
@@ -51,7 +54,7 @@ Fine-tuned [`cardiffnlp/twitter-xlm-roberta-base-sentiment`](https://huggingface
 or comment as **negative**, **neutral** or **positive**.
 It handles English and Roman Urdu (Urdu written in Latin letters, e.g. *"product bohat acha hai"*).
 
-- **Demo:** https://huggingface.co/spaces/fateemah26/ReviewRadar
+- **Demo:** https://reviewradar-sentiment.streamlit.app
 - **Code:** https://github.com/khatabfatima26/Week-5-ReviewRadar
 
 ## How to use
